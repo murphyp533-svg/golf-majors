@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golf Major Championship Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=DM+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--gd:#1a2e1a;--gm:#243a24;--gold:#b8860b;--glt:#d4a017;--text:#1a1a14;--muted:#6b6b52}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;min-height:100vh}
+header{background:var(--gd);color:#f5f0e8;text-align:center;padding:40px 24px 28px;border-bottom:3px solid var(--gold)}
+.ey{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--glt);margin-bottom:10px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,64px);font-weight:900;line-height:.95;letter-spacing:-.02em}
+h1 em{color:var(--glt);font-style:italic}
+.tl{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:rgba(245,240,232,.5);margin-top:8px}
+.sb{background:var(--gm);padding:20px 24px;border-bottom:1px solid rgba(184,134,11,.3)}
+.si{max-width:700px;margin:0 auto;display:flex}
+#q{flex:1;padding:12px 15px;font-family:'Playfair Display',serif;font-size:17px;border:2px solid rgba(184,134,11,.45);border-right:none;background:rgba(255,255,255,.08);color:#f5f0e8;outline:none;border-radius:2px 0 0 2px;caret-color:var(--glt)}
+#q::placeholder{color:rgba(245,240,232,.28);font-style:italic}
+#q:focus{border-color:var(--glt);background:rgba(255,255,255,.12)}
+#go{padding:12px 24px;background:var(--gold);color:var(--gd);border:2px solid var(--gold);font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;border-radius:0 2px 2px 0;white-space:nowrap;transition:background .2s}
+#go:hover{background:var(--glt)}#go:disabled{opacity:.45;cursor:not-allowed}
+.pg{max-width:700px;margin:14px auto 0}
+.gs{margin-bottom:10px}
+.gsl{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(184,134,11,.65);margin-bottom:6px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{padding:4px 11px;background:rgba(255,255,255,.06);border:1px solid rgba(184,134,11,.25);color:rgba(245,240,232,.6);font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;cursor:pointer;border-radius:1px;transition:all .15s;white-space:nowrap}
+.chip:hover{background:rgba(184,134,11,.18);color:var(--glt);border-color:rgba(184,134,11,.55)}
+.chip.dim{opacity:.35;cursor:default}
+main{max-width:1150px;margin:0 auto;padding:32px 20px 80px}
+.idle{text-align:center;padding:56px 24px;color:var(--muted)}
+.idle h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--gd);margin-bottom:8px}
+.idle p{font-size:13px;line-height:1.8;max-width:500px;margin:0 auto}
+.loading{text-align:center;padding:60px 24px;color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.sp{display:inline-flex;gap:4px;margin-bottom:16px}
+.sp span{display:block;width:3px;height:26px;background:var(--gold);border-radius:2px;animation:pp 1.2s ease-in-out infinite}
+.sp span:nth-child(2){animation-delay:.15s}.sp span:nth-child(3){animation-delay:.3s}.sp span:nth-child(4){animation-delay:.45s}.sp span:nth-child(5){animation-delay:.6s}
+@keyframes pp{0%,100%{transform:scaleY(.3);opacity:.3}50%{transform:scaleY(1);opacity:1}}
+.err-box{text-align:center;padding:48px 24px;background:#fff;border:1px solid #d0cbc0;border-radius:2px}
+.err-box h2{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px}
+.err-box p{font-size:13px;color:var(--muted);line-height:1.8;max-width:480px;margin:0 auto}
+.err-box a{color:var(--gold)}
+.ph{display:flex;align-items:baseline;flex-wrap:wrap;gap:14px;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid var(--gold)}
+.pn{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,44px);font-weight:700;color:var(--gd)}
+.pn em{color:var(--gold);font-style:italic}
+.wl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(184,134,11,.4)}
+.wl:hover{color:var(--glt)}
+.pills{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:22px}
+.pill{flex:1;min-width:85px;background:var(--gd);color:#f5f0e8;padding:9px 12px;text-align:center;border-radius:1px}
+.pv{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--glt);display:block}
+.pl{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,232,.42);margin-top:1px;display:block}
+.ts{overflow-x:auto;margin-bottom:4px}
+.wt table{border-collapse:collapse;font-size:13px;width:100%;font-family:sans-serif}
+.wt th,.wt td{border:1px solid #a2a9b1;padding:5px 8px;text-align:center;white-space:nowrap}
+.wt th{background:#eaecf0;font-size:11px;font-weight:700}
+.wt td:first-child,.wt th:first-child{text-align:left;min-width:150px}
+.wt a{color:#0645ad;text-decoration:none}.wt a:hover{text-decoration:underline}
+.wt sup,.wt .reference,.wt .mw-editsection{display:none}
+.leg{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:10px;font-size:12px;color:var(--muted);align-items:center}
+.li{display:flex;align-items:center;gap:5px}
+.sw{width:20px;height:13px;border:1px solid #a2a9b1;flex-shrink:0}
+.note{margin-top:14px;padding:10px 14px;background:#fffdf5;border-left:3px solid var(--gold);font-size:11px;color:var(--muted);line-height:1.7}
+.note a{color:var(--gold)}
+@media(max-width:560px){.si{flex-direction:column}#q{border-right:2px solid rgba(184,134,11,.45);border-radius:2px;margin-bottom:2px}#go{border-radius:2px}}
+</style>
+</head>
+<body>
+<header>
+  <p class="ey">⛳ Golf Championship Archive</p>
+  <h1>Major <em>Results</em></h1>
+  <p class="tl">Masters · US Open · The Open Championship · PGA Championship</p>
+</header>
+<div class="sb">
+  <div class="si">
+    <input id="q" type="text" placeholder="Search any professional golfer…" autocomplete="off"/>
+    <button id="go" onclick="go()">Search</button>
+  </div>
+  <div class="pg">
+    <div class="gs">
+      <span class="gsl">2026 Masters — past champions playing</span>
+      <div class="chips" id="cc"></div>
+    </div>
+    <div class="gs">
+      <span class="gsl">2026 Masters — rest of field</span>
+      <div class="chips" id="cf"></div>
+    </div>
+  </div>
+</div>
+<main id="main">
+  <div class="idle">
+    <h2>Search any professional golfer</h2>
+    <p>Click a name from the 2026 Masters field, or type any PGA Tour player. Results are pulled live from Wikipedia with the original color coding — gold for wins, yellow for top-5, green for top-10.</p>
+  </div>
+</main>
+<script>
+const CHAMPS = [
+  'Ángel Cabrera','Fred Couples','Sergio García','Dustin Johnson','Zach Johnson',
+  'Hideki Matsuyama','Rory McIlroy','Phil Mickelson','José María Olazábal','Jon Rahm',
+  'Patrick Reed','Scottie Scheffler','Charl Schwartzel','Adam Scott','Vijay Singh',
+  'Jordan Spieth','Bubba Watson','Mike Weir','Danny Willett','Tiger Woods',
+];
+const FIELD_PRO = [
+  'Wyndham Clark','Bryson DeChambeau','Matt Fitzpatrick','J.J. Spaun',
+  'Brian Harman','Collin Morikawa','Xander Schauffele','Cameron Smith',
+  'Brooks Koepka','Justin Thomas',
+  'Ludvig Åberg','Corey Conners','Jason Day','Harris English',
+  'Max Homa','Sungjae Im','Justin Rose','Cameron Young',
+  'Tyrrell Hatton','Viktor Hovland','Robert MacIntyre','Carlos Ortiz',
+  'Chris Gotterup','Li Haotong',
+  'Keegan Bradley','Jacob Bridgeman','Brian Campbell','Nico Echavarría',
+  'Tommy Fleetwood','Ryan Fox','Kurt Kitayama','Aldrich Potgieter','Sepp Straka',
+  'Akshay Bhatia','Sam Burns','Patrick Cantlay','Ben Griffin','Harry Hall',
+  'Russell Henley','Shane Lowry','Maverick McNealy','Andrew Novak','Nick Taylor',
+  'Marco Penge',
+];
+const FIELD_AM = ['Jackson Herrington','Mason Howell','Ethan Fang','Fifa Laopakdee','Mateo Pulcini','Brandon Holtz'];
+
+function makeChip(name, isAm) {
+  const el = document.createElement('span');
+  el.className = 'chip' + (isAm ? ' dim' : '');
+  el.textContent = name + (isAm ? ' (a)' : '');
+  el.onclick = () => { if (!isAm) { document.getElementById('q').value = name; search(name); } };
+  return el;
+}
+document.getElementById('cc').append(...CHAMPS.map(n => makeChip(n, false)));
+document.getElementById('cf').append(...FIELD_PRO.map(n => makeChip(n, false)), ...FIELD_AM.map(n => makeChip(n, true)));
+
+const inp = document.getElementById('q');
+const btn = document.getElementById('go');
+const mainEl = document.getElementById('main');
+inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+
+function go() { const n = inp.value.trim(); if (n) search(n); }
+
+function showLoading() {
+  mainEl.innerHTML = '<div class="loading"><div class="sp"><span></span><span></span><span></span><span></span><span></span></div><div>Fetching from Wikipedia…</div></div>';
+}
+function showErr(title, detail) {
+  mainEl.innerHTML = `<div class="err-box"><h2>${title}</h2><p>${detail}</p></div>`;
+}
+
+async function search(name) {
+  showLoading(); btn.disabled = true;
+  try {
+    // Call the Netlify function directly — no redirect needed
+    const res = await fetch(`/.netlify/functions/wiki?name=${encodeURIComponent(name)}`);
+    const data = await res.json();
+    if (!res.ok || data.error) { showErr(`No results for "${name}"`, data.error || 'Try the full name or check spelling.'); return; }
+
+    const { title, html, wikiUrl } = data;
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('a[href]').forEach(a => {
+      const h = a.getAttribute('href');
+      if (h?.startsWith('/wiki/')) a.setAttribute('href', 'https://en.wikipedia.org' + h);
+      a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+    });
+    doc.querySelectorAll('img[src]').forEach(img => {
+      const s = img.getAttribute('src');
+      if (s?.startsWith('//')) img.setAttribute('src','https:'+s);
+    });
+    doc.querySelectorAll('sup.reference,.mw-editsection').forEach(el => el.remove());
+
+    const table = findMajorsTable(doc);
+    if (!table) {
+      showErr(`No major results table for ${title}`,
+        `<a href="${wikiUrl}" target="_blank" rel="noopener">${title}'s Wikipedia page</a> doesn't have a major championship performance table.`);
+      return;
+    }
+
+    const stats = extractStats(table);
+    const parts = title.split(' '); const last = parts.pop(); const first = parts.join(' ');
+    mainEl.innerHTML = `
+      <div class="ph">
+        <span class="pn">${first} <em>${last}</em></span>
+        <a class="wl" href="${wikiUrl}" target="_blank" rel="noopener">↗ Wikipedia</a>
+      </div>
+      <div class="pills">
+        <div class="pill"><span class="pv">${stats.wins}</span><span class="pl">Major Wins</span></div>
+        <div class="pill"><span class="pv">${stats.top5}</span><span class="pl">Top-5</span></div>
+        <div class="pill"><span class="pv">${stats.top10}</span><span class="pl">Top-10</span></div>
+        <div class="pill"><span class="pv">${stats.top25}</span><span class="pl">Top-25</span></div>
+        <div class="pill"><span class="pv">${stats.events}</span><span class="pl">Events</span></div>
+        <div class="pill"><span class="pv">${stats.cuts}</span><span class="pl">Cuts Made</span></div>
+      </div>
+      <div class="ts"><div class="wt" id="tbl"></div></div>
+      <div class="leg">
+        <strong style="font-size:10px;letter-spacing:.1em;text-transform:uppercase">Legend:</strong>
+        <span class="li"><span class="sw" style="background:#FFC000"></span>Won</span>
+        <span class="li"><span class="sw" style="background:#FFFF99"></span>Runner-up / Top-5</span>
+        <span class="li"><span class="sw" style="background:#99FF99"></span>Top-10</span>
+        <span class="li"><span class="sw" style="background:#CCFFCC"></span>Top-25</span>
+        <span class="li"><span class="sw" style="background:white;border-color:#a2a9b1"></span>Made cut</span>
+        <span class="li"><span class="sw" style="background:#F0F0F0"></span>Missed cut</span>
+        <span class="li"><span class="sw" style="background:#EBEBEB"></span>DNP / NT / WD</span>
+      </div>
+      <p class="note">Data sourced live from <a href="${wikiUrl}" target="_blank" rel="noopener">Wikipedia</a>. Colors match Wikipedia's original major championship result key. CUT = missed cut · WD = withdrew · DNP = did not play · NT = no tournament (COVID-19).</p>`;
+    document.getElementById('tbl').appendChild(table);
+  } catch(err) {
+    showErr('Could not load results', err.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function findMajorsTable(doc) {
+  const kw = ['masters','u.s. open','us open','open championship','pga championship'];
+  for (const t of doc.querySelectorAll('table.wikitable')) {
+    const txt = t.innerText.toLowerCase();
+    if (kw.filter(k => txt.includes(k)).length >= 2 && /wins|2nd|top.?5|top.?10|cut|event/i.test(txt)) return t;
+  }
+  for (const t of doc.querySelectorAll('table.wikitable')) {
+    const txt = t.innerText.toLowerCase();
+    if (txt.includes('masters') && txt.includes('pga')) return t;
+  }
+  return null;
+}
+
+function extractStats(table) {
+  const d = '—', s = {wins:d,top5:d,top10:d,top25:d,events:d,cuts:d};
+  const rows = [...table.querySelectorAll('tr')];
+  const hdr = rows.find(r => r.querySelectorAll('th').length > 2);
+  if (!hdr) return s;
+  const headers = [...hdr.querySelectorAll('th')].map(th => th.innerText.trim().toLowerCase().replace(/[-\s]/g,''));
+  const totals = rows.find(r => /total/i.test(r.innerText));
+  if (!totals) return s;
+  const cells = [...totals.querySelectorAll('td,th')].map(c => c.innerText.trim());
+  headers.forEach((h,i) => {
+    const v = cells[i]; if (!v) return;
+    const n = parseInt(v), val = isNaN(n) ? d : String(n);
+    if (h==='wins'||h==='win') s.wins=val;
+    else if (h==='top5'||h==='top-5') s.top5=val;
+    else if (h==='top10'||h==='top-10') s.top10=val;
+    else if (h==='top25'||h==='top-25') s.top25=val;
+    else if (h==='events'||h==='starts'||h==='played') s.events=val;
+    else if (h==='cutsmade'||h==='cuts'||h==='cutmade') s.cuts=val;
+  });
+  return s;
+}
+</script>
+</body>
+</html>
